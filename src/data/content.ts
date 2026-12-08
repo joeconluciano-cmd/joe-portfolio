@@ -146,9 +146,10 @@ export const projects: Project[] = [
       "A searchable guide to the issues I see most at the help desk, written so anyone can fix them without opening a ticket.",
     problem: "The same six problems filled the queue every week.",
     solution:
-      "Step-by-step fixes for Wi-Fi and network, printers, passwords and accounts, email, slow computers and software, with instant search.",
-    tags: ["Framer", "UX writing", "IT support"],
-    live: "https://joeluciano.framer.website/fix-guide",
+      "Step-by-step fixes for Wi-Fi and network, printers, passwords and accounts, email, slow computers and software, with instant search. First made in Framer, now rebuilt in code with checklists, copyable commands and a page for every guide.",
+    tags: ["Next.js", "TypeScript", "Tailwind", "UX writing", "IT support"],
+    live: "https://it-fix-guide-v2.vercel.app",
+    repo: "https://github.com/joeconluciano-cmd/it-fix-guide-v2",
     visual: "guide",
     status: "live",
     featured: true,
