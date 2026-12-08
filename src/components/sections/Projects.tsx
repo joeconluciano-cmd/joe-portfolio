@@ -8,14 +8,15 @@ import { ProjectVisual } from "./ProjectVisual";
 
 function ProjectCard({ project }: { project: Project }) {
   const soon = project.status === "soon";
-  const wide = project.featured;
+  // Featured and "coming soon" cards span the full row (wide, two, wide).
+  const wide = project.featured || soon;
 
   return (
     <TiltCard className="h-full rounded-[1.75rem]">
       <article
         className={`glass flex h-full flex-col gap-6 rounded-[1.75rem] p-5 sm:p-6 ${wide ? "lg:grid lg:grid-cols-2 lg:items-center lg:gap-10 lg:p-8" : ""}`}
       >
-        <div className={wide ? "h-56 lg:order-2 lg:h-72" : "h-48"}>
+        <div className={wide ? "flex min-h-56 lg:order-2 lg:min-h-72" : "flex h-48"}>
           <ProjectVisual kind={project.visual} />
         </div>
 
@@ -99,7 +100,7 @@ export function Projects() {
         />
         <ul className="grid gap-6 md:grid-cols-2">
           {projects.map((p, i) => (
-            <Reveal as="li" key={p.title} delay={(i % 2) * 0.08} className={p.featured ? "md:col-span-2" : ""}>
+            <Reveal as="li" key={p.title} delay={(i % 2) * 0.08} className={p.featured || p.status === "soon" ? "md:col-span-2" : ""}>
               <ProjectCard project={p} />
             </Reveal>
           ))}

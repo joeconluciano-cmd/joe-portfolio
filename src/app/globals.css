@@ -119,12 +119,18 @@ section[id] {
   border-radius: 6px;
 }
 
-/* Glass surface: blur + translucent fill + hairline border. */
-.glass {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  backdrop-filter: blur(16px) saturate(140%);
-  -webkit-backdrop-filter: blur(16px) saturate(140%);
+/*
+ * Glass surface: blur + translucent fill + hairline border.
+ * Inside @layer components so Tailwind utilities (e.g. bg-surface-strong)
+ * can still override it; unlayered CSS would always win over utilities.
+ */
+@layer components {
+  .glass {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+  }
 }
 
 /*

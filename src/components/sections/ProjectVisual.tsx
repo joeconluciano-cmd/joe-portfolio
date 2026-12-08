@@ -6,7 +6,7 @@ import type { Project } from "@/data/content";
  * (no screenshots needed). Swap for real screenshots later via next/image.
  */
 export function ProjectVisual({ kind }: { kind: Project["visual"] }) {
-  const frame = "relative h-full overflow-hidden rounded-2xl border border-line bg-surface-strong";
+  const frame = "relative h-full w-full overflow-hidden rounded-2xl border border-line bg-surface-strong";
 
   if (kind === "guide") {
     const topics = ["Wi-Fi / Network", "Printer", "Password / Account", "Email", "Slow computer", "Software"];
@@ -28,6 +28,14 @@ export function ProjectVisual({ kind }: { kind: Project["visual"] }) {
             </li>
           ))}
         </ul>
+        <div className="mt-4 hidden rounded-xl border border-line bg-surface p-3.5 text-xs leading-5 sm:block">
+          <p className="font-semibold">Printer won&apos;t print</p>
+          <ol className="mt-1 list-decimal pl-4 text-muted">
+            <li>Check it&apos;s on, online and has paper.</li>
+            <li>Clear stuck jobs from the print queue.</li>
+            <li>Restart the printer and your computer.</li>
+          </ol>
+        </div>
       </div>
     );
   }

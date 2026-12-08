@@ -8,7 +8,8 @@ import { useActiveSection } from "@/hooks/useActiveSection";
 import { ThemeToggle } from "@/components/theme/ThemeToggle";
 import { LogoMark } from "@/components/ui/LogoMark";
 
-const ids = navLinks.map((l) => l.id);
+// "top" (the hero) is watched too, so no link is highlighted at the top of the page.
+const ids = ["top", ...navLinks.map((l) => l.id)];
 
 export function Navbar() {
   const active = useActiveSection(ids);
@@ -84,7 +85,7 @@ export function Navbar() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -8, scale: 0.98 }}
             transition={{ duration: 0.22, ease: "easeOut" }}
-            className="glass mx-auto mt-2 max-w-6xl rounded-3xl bg-surface-strong p-3 md:hidden"
+            className="glass mx-auto mt-2 max-w-6xl rounded-3xl bg-[var(--surface-strong)] p-3 shadow-2xl backdrop-blur-2xl md:hidden"
           >
             <ul className="flex flex-col">
               {navLinks.map((link, i) => (

@@ -96,9 +96,10 @@ export function SkyCanvas() {
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, w, h);
 
-      // 2. Moon ⇄ sun, top-right
-      const cx = w * (w < 768 ? 0.82 : 0.86);
-      const cy = h * (w < 768 ? 0.09 : 0.15);
+      // 2. Moon ⇄ sun. On desktop it sits in the open space between the
+      // name and the photo; on smaller screens, top-right below the navbar.
+      const cx = w >= 1024 ? w * 0.56 : w * 0.82;
+      const cy = h * 0.13;
       const night = 1 - mix;
       if (night > 0.01) {
         const glow = ctx.createRadialGradient(cx, cy, 0, cx, cy, Math.max(w, h) * 0.35);
