@@ -1,36 +1,107 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Joe Luciano: Portfolio
 
-## Getting Started
+My personal portfolio, hand-coded with Next.js. It's the coded version of my
+[Framer portfolio](https://joeluciano.framer.website/), built around a
+**"Day & Night Sky"** idea: a living constellation at night and drifting clouds
+in the sun by day, with a sun/moon toggle that sweeps between the two.
 
-First, run the development server:
+I'm an IT Support Technician (WeSupport Incorporated, assigned at UnionDigital
+Bank) working toward web development and building AI agents.
+
+## Screenshots
+
+| Night | Day |
+| --- | --- |
+| ![Night theme on desktop](docs/screenshots/desktop-night.png) | ![Day theme on desktop](docs/screenshots/desktop-day.png) |
+| ![Night theme on mobile](docs/screenshots/mobile-night.png) | ![Day theme on mobile](docs/screenshots/mobile-day.png) |
+
+## Features
+
+- Animated sky on a single `<canvas>`: twinkling, drifting constellation that
+  reacts to the mouse, moonlight glow, the odd shooting star; clouds and sun by day
+- Sun ⇄ moon toggle with a circular "sunrise" reveal (View Transitions API),
+  remembers your choice and defaults to your system theme
+- Glassmorphism UI with color tokens for both themes, WCAG AA contrast
+- Typing effect, scroll reveals, 3D tilt project cards, scroll-drawn timeline
+- Copy-email button with toast, sticky glass navbar with active-section highlight
+- Respects `prefers-reduced-motion` (the sky becomes a still image)
+- SEO: metadata, generated Open Graph image, favicon, sitemap, robots.txt
+- Lighthouse: 100 / 100 / 100 / 100 on desktop, 90+ performance on mobile
+
+## Tech stack
+
+- [Next.js](https://nextjs.org) (App Router, static output) + TypeScript
+- [Tailwind CSS v4](https://tailwindcss.com)
+- [Framer Motion](https://www.framer.com/motion/) for UI animation
+- HTML Canvas 2D for the sky (no 3D library needed)
+- [lucide-react](https://lucide.dev) icons, `next/image` for optimized photos
+
+## Run it locally (macOS)
+
+You need [Node.js](https://nodejs.org) 20.9 or newer (`node -v` to check).
 
 ```bash
+git clone https://github.com/joeconluciano-cmd/joe-portfolio.git
+cd joe-portfolio
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000. Edits reload instantly.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Other scripts:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build   # production build (also type-checks)
+npm start       # serve the production build
+npm run lint    # check code style and common mistakes
+```
 
-## Learn More
+## Make it yours
 
-To learn more about Next.js, take a look at the following resources:
+| What | Where |
+| --- | --- |
+| All text, links, skills, projects, timeline | `src/data/content.ts` |
+| Hero photo (full portrait, about 4:5) | `public/images/hero.jpg` |
+| About photo (square, shown in a circle) | `public/images/about.jpg` |
+| Resume | `public/resume.pdf` |
+| Colors for both themes | `src/app/globals.css` (`:root` = day, `.dark` = night) |
+| Site URL for SEO | `site.url` in `src/data/content.ts` |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+**Optional font:** download **Satoshi** for free from
+[fontshare.com](https://www.fontshare.com/fonts/satoshi), and copy
+`Satoshi-Variable.woff2` into `public/fonts/`. Without it the site uses
+Segoe UI (Windows) or the system font (macOS/iOS).
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Project structure
 
-## Deploy on Vercel
+```
+src/
+├── app/                 layout (SEO, theme script), page, global styles, icon, OG image
+├── data/content.ts      ← all editable content
+├── components/
+│   ├── sky/             SkyCanvas + stars.ts + clouds.ts (the animated background)
+│   ├── theme/           ThemeProvider (saved theme) + ThemeToggle (sun/moon)
+│   ├── layout/          Navbar, Footer
+│   ├── sections/        Hero, About, Skills, Projects, Experience, Contact
+│   └── ui/              Reveal, ButtonLink, TiltCard, TypingText, Toast, …
+└── hooks/               useActiveSection, useCopyToClipboard
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### How the sky works
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+One fixed canvas sits behind the page. A single number, `mix`, goes from 0
+(night) to 1 (day). Every frame the gradient is blended between night and day
+colors, stars are drawn at opacity `1 - mix` and clouds at `mix`. When you flip
+the theme, `mix` eases to its new value, so the morph comes for free. To stay
+light it caps the number of stars, runs at 30fps on phones, starts only after
+the page has loaded, and pauses when the tab is hidden.
+
+## Deploy
+
+Push to GitHub and import the repo on [Vercel](https://vercel.com/new). No
+settings to change. Every push to `main` redeploys automatically.
+
+---
+
+Designed & coded by Joe Luciano.
