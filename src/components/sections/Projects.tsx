@@ -5,11 +5,12 @@ import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { TiltCard } from "@/components/ui/TiltCard";
 import { ProjectVisual } from "./ProjectVisual";
+import { OpenChatButton } from "@/components/chat/OpenChatButton";
 
 function ProjectCard({ project }: { project: Project }) {
   const soon = project.status === "soon";
-  // Featured and "coming soon" cards span the full row (wide, two, wide).
-  const wide = project.featured || soon;
+  // Featured, "wide" and "coming soon" cards span the full row.
+  const wide = project.featured || project.wide || soon;
 
   return (
     <TiltCard className="h-full rounded-[1.75rem]">
@@ -57,8 +58,9 @@ function ProjectCard({ project }: { project: Project }) {
             ))}
           </ul>
 
-          {(project.live || project.repo) && (
+          {(project.live || project.repo || project.opensChat) && (
             <div className="mt-auto flex flex-wrap gap-5 pt-6">
+              {project.opensChat && <OpenChatButton />}
               {project.live && (
                 <a
                   href={project.live}
@@ -100,7 +102,7 @@ export function Projects() {
         />
         <ul className="grid gap-6 md:grid-cols-2">
           {projects.map((p, i) => (
-            <Reveal as="li" key={p.title} delay={(i % 2) * 0.08} className={p.featured || p.status === "soon" ? "md:col-span-2" : ""}>
+            <Reveal as="li" key={p.title} delay={(i % 2) * 0.08} className={p.featured || p.wide || p.status === "soon" ? "md:col-span-2" : ""}>
               <ProjectCard project={p} />
             </Reveal>
           ))}

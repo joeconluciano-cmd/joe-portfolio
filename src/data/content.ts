@@ -133,6 +133,10 @@ export type Project = {
   visual: "guide" | "framer" | "code" | "chatbot";
   status?: "live" | "soon";
   featured?: boolean;
+  /** Spans the full row of the grid (featured projects are always wide). */
+  wide?: boolean;
+  /** Shows a "Try it" button that opens the chat assistant. */
+  opensChat?: boolean;
 };
 
 export const projects: Project[] = [
@@ -170,10 +174,15 @@ export const projects: Project[] = [
   {
     title: "Portfolio AI chatbot",
     summary:
-      "An assistant that answers questions about my experience and projects, right on this page. In progress.",
-    tags: ["AI agents", "LLM API", "Next.js"],
+      "An assistant that answers questions about my experience and projects, right on this page, in English or Tagalog.",
+    problem: "Recruiters have questions, and I can't always reply right away.",
+    solution:
+      "A Next.js API route that sends questions to Google Gemini with only this site's content as its knowledge, so it answers about me and nothing else.",
+    tags: ["AI", "Gemini API", "Next.js API routes"],
     visual: "chatbot",
-    status: "soon",
+    status: "live",
+    wide: true,
+    opensChat: true,
   },
 ];
 
@@ -221,4 +230,14 @@ export const timeline: TimelineItem[] = [
 export const contact = {
   title: "Let's work together",
   text: "Have a role, a project, or a stubborn printer? My inbox is open.",
+};
+
+/** Text for the chat assistant window (bottom-right bubble). */
+export const chat = {
+  title: "Ask about Joe",
+  subtitle: "AI assistant, answers from this site",
+  greeting:
+    "Hi! I can answer questions about Joe's work, skills and projects. Puwede ring mag-Tagalog. What would you like to know?",
+  suggestions: ["What does Joe do?", "Anong projects ang ginawa ni Joe?", "How can I contact Joe?"],
+  privacyNote: "Powered by Google Gemini. Please don't share personal information.",
 };

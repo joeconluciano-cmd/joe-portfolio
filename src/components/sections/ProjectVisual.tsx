@@ -6,7 +6,7 @@ import type { Project } from "@/data/content";
  * (no screenshots needed). Swap for real screenshots later via next/image.
  */
 export function ProjectVisual({ kind }: { kind: Project["visual"] }) {
-  const frame = "relative h-full w-full overflow-hidden rounded-2xl border border-line bg-surface-strong";
+  const frame = "relative w-full overflow-hidden rounded-2xl border border-line bg-surface-strong";
 
   if (kind === "guide") {
     const topics = ["Wi-Fi / Network", "Printer", "Password / Account", "Email", "Slow computer", "Software"];

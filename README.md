@@ -24,9 +24,11 @@ Bank) working toward web development and building AI agents.
 - Glassmorphism UI with color tokens for both themes, WCAG AA contrast
 - Typing effect, scroll reveals, 3D tilt project cards, scroll-drawn timeline
 - Copy-email button with toast, sticky glass navbar with active-section highlight
+- **AI chat assistant** (Google Gemini) that answers questions about me in English
+  or Tagalog, using only this site's content; the API key stays on the server
 - Respects `prefers-reduced-motion` (the sky becomes a still image)
 - SEO: metadata, generated Open Graph image, favicon, sitemap, robots.txt
-- Lighthouse: 100 / 100 / 100 / 100 on desktop, 90+ performance on mobile
+- Lighthouse: 100 / 100 / 100 / 100 on desktop, about 90 performance on mobile
 
 ## Tech stack
 
@@ -35,6 +37,7 @@ Bank) working toward web development and building AI agents.
 - [Framer Motion](https://www.framer.com/motion/) for UI animation
 - HTML Canvas 2D for the sky (no 3D library needed)
 - [lucide-react](https://lucide.dev) icons, `next/image` for optimized photos
+- [Google Gemini API](https://ai.google.dev) for the chat assistant (via a Next.js API route)
 
 ## Run it locally (macOS)
 
@@ -68,6 +71,15 @@ npm run lint    # check code style and common mistakes
 | Colors for both themes | `src/app/globals.css` (`:root` = day, `.dark` = night) |
 | Site URL for SEO | `site.url` in `src/data/content.ts` |
 
+**Chat assistant:** it reads everything from `src/data/content.ts`, so it stays
+up to date automatically. It needs a free Gemini API key from
+[Google AI Studio](https://aistudio.google.com/apikey):
+
+- On Vercel: Project → Settings → Environment Variables → add `GEMINI_API_KEY`.
+- To test the chat locally: create a file named `.env.local` in the project
+  folder containing `GEMINI_API_KEY=your-key`. It is git-ignored, never commit it.
+- Optional: set `GEMINI_MODEL` to force a specific model.
+
 **Optional font:** download **Satoshi** for free from
 [fontshare.com](https://www.fontshare.com/fonts/satoshi), and copy
 `Satoshi-Variable.woff2` into `public/fonts/`. Without it the site uses
@@ -78,11 +90,14 @@ Segoe UI (Windows) or the system font (macOS/iOS).
 ```
 src/
 ├── app/                 layout (SEO, theme script), page, global styles, icon, OG image
+│   └── api/chat/        server route that talks to Gemini (keeps the key secret)
+├── lib/chat-knowledge.ts  builds the assistant's instructions from content.ts
 ├── data/content.ts      ← all editable content
 ├── components/
 │   ├── sky/             SkyCanvas + stars.ts + clouds.ts (the animated background)
 │   ├── theme/           ThemeProvider (saved theme) + ThemeToggle (sun/moon)
 │   ├── layout/          Navbar, Footer
+│   ├── chat/            ChatWidget (bubble) + ChatPanel (window, loaded on demand)
 │   ├── sections/        Hero, About, Skills, Projects, Experience, Contact
 │   └── ui/              Reveal, ButtonLink, TiltCard, TypingText, Toast, …
 └── hooks/               useActiveSection, useCopyToClipboard
@@ -99,8 +114,9 @@ the page has loaded, and pauses when the tab is hidden.
 
 ## Deploy
 
-Push to GitHub and import the repo on [Vercel](https://vercel.com/new). No
-settings to change. Every push to `main` redeploys automatically.
+Push to GitHub and import the repo on [Vercel](https://vercel.com/new), then add
+the `GEMINI_API_KEY` environment variable for the chat. Every push to `main`
+redeploys automatically.
 
 ---
 
