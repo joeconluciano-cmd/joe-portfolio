@@ -15,9 +15,10 @@ import { createStars, drawMeteor, drawStars, spawnMeteor, updateStars, type Mete
  * When the theme changes, mix eases toward its new target, which gives the
  * sunrise/sunset morph for free.
  *
- * Performance: capped particle counts, devicePixelRatio capped, the loop
- * stops when the tab is hidden, and with prefers-reduced-motion we draw one
- * still frame instead of animating.
+ * Performance: capped particle counts, devicePixelRatio capped, 30fps on
+ * small screens, the loop only starts once the page has finished loading,
+ * it stops when the tab is hidden, and with prefers-reduced-motion we draw
+ * one still frame instead of animating.
  */
 
 type RGB = [number, number, number];
@@ -68,6 +69,8 @@ export function SkyCanvas() {
     const mouse = { x: 0, y: 0, active: false };
     let raf = 0;
     let last = 0;
+    let ready = false; // becomes true once the page is loaded and idle
+    let idleHandle = 0;
     let time = 0;
 
     function resize() {
@@ -148,6 +151,12 @@ export function SkyCanvas() {
     }
 
     function frame(now: number) {
+      // Phones: skip every other frame (~30fps). The drift is slow, so it
+      // looks the same and costs half the battery.
+      if (w < 768 && now - last < 30) {
+        raf = requestAnimationFrame(frame);
+        return;
+      }
       const dt = Math.min((now - last) / 1000, 0.05); // clamp after tab switches
       last = now;
       time += dt;
@@ -162,7 +171,7 @@ export function SkyCanvas() {
 
     function start() {
       cancelAnimationFrame(raf);
-      if (reduced) {
+      if (reduced || !ready) {
         // Still frame only.
         mix = targetRef.current;
         draw(0);
@@ -171,8 +180,9 @@ export function SkyCanvas() {
       last = performance.now();
       raf = requestAnimationFrame(frame);
     }
+    // Theme changed: if we're showing a still frame, repaint it.
     wakeRef.current = () => {
-      if (reduced) start();
+      if (reduced || !ready) start();
     };
 
     const onVisibility = () => (document.hidden ? cancelAnimationFrame(raf) : start());
@@ -193,7 +203,21 @@ export function SkyCanvas() {
     };
 
     resize();
-    start();
+    start(); // paints one still frame right away
+
+    // Begin animating only after the page has loaded and the browser is idle,
+    // so the sky never competes with the content for the first seconds.
+    const begin = () => {
+      const run = () => {
+        ready = true;
+        if (!document.hidden) start();
+      };
+      // Safari has no requestIdleCallback; fall back to a short timeout.
+      if (typeof window.requestIdleCallback === "function") idleHandle = window.requestIdleCallback(run, { timeout: 2500 });
+      else idleHandle = setTimeout(run, 1200) as unknown as number;
+    };
+    if (document.readyState === "complete") begin();
+    else window.addEventListener("load", begin, { once: true });
     window.addEventListener("resize", onResize);
     window.addEventListener("pointermove", onPointerMove, { passive: true });
     document.documentElement.addEventListener("pointerleave", onPointerLeave);
@@ -202,6 +226,9 @@ export function SkyCanvas() {
 
     return () => {
       cancelAnimationFrame(raf);
+      window.removeEventListener("load", begin);
+      if (typeof window.cancelIdleCallback === "function") window.cancelIdleCallback(idleHandle);
+      clearTimeout(idleHandle);
       wakeRef.current = () => {};
       window.removeEventListener("resize", onResize);
       window.removeEventListener("pointermove", onPointerMove);
