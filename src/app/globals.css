@@ -161,3 +161,45 @@ html.theme-switching *::after {
     transition-duration: 0.01ms !important;
   }
 }
+
+/*
+ * Hero entrance: plain CSS (not JS) so it starts before React loads and
+ * doesn't delay the Largest Contentful Paint. Use style={{"--d": "120ms"}}
+ * to stagger elements.
+ */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+    filter: blur(6px);
+  }
+}
+.rise {
+  animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+
+/* Slow rotating glow ring around the About photo. */
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.ring-glow {
+  background: conic-gradient(from 0deg, var(--glow), transparent 30%, var(--gold) 55%, transparent 75%, var(--glow));
+  animation: spin-slow 14s linear infinite;
+}
+
+/* Light sweep across the "Coming soon" badge. */
+@keyframes shimmer {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+.shimmer {
+  background: linear-gradient(100deg, transparent 30%, color-mix(in srgb, var(--gold) 35%, transparent) 50%, transparent 70%);
+  animation: shimmer 2.6s ease-in-out infinite;
+}
