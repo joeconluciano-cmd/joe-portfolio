@@ -11,7 +11,7 @@ export const site = {
   fullName: 'Joecon "Joe" Luciano',
   alias: "Moarck",
   // Used for SEO and social previews. Update after deploying to Vercel.
-  url: "https://joe-luciano.vercel.app",
+  url: "https://joe-portfolio-blush.vercel.app",
   title: "Joe Luciano | IT Support Technician & Aspiring Web Developer",
   description:
     "Portfolio of Joecon \"Joe\" Luciano, an IT Support Technician in Pasig building toward web development and AI agents.",
