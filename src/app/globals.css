@@ -1,26 +1,163 @@
 @import "tailwindcss";
 
+/*
+ * Dark mode is driven by a `.dark` class on <html> (set before first paint by
+ * the inline script in layout.tsx) instead of the OS media query, so the
+ * visitor's toggle choice wins.
+ */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Satoshi (optional). Download it free from fontshare.com and place
+ * Satoshi-Variable.woff2 in /public/fonts. If the file is missing, the browser
+ * silently falls back to the next font in the stack.
+ */
+@font-face {
+  font-family: "Satoshi";
+  src: url("/fonts/Satoshi-Variable.woff2") format("woff2");
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ---------- Color tokens ----------
+ * Every component uses these names, never raw hex values, so both themes
+ * stay consistent. Contrast was checked against WCAG AA on the glass surfaces.
+ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Day: warm sunlight */
+  --fg: #0b2340; /* deep ink, ~13:1 on light glass */
+  --fg-muted: #2f4b6b; /* ~7:1 on light glass */
+  --surface: rgb(255 255 255 / 0.58);
+  --surface-strong: rgb(255 255 255 / 0.78);
+  --line: rgb(11 35 64 / 0.12);
+  --primary: #0b2340;
+  --on-primary: #ffffff;
+  --link: #0d5a9e;
+  --glow: #f6a13a; /* sun amber */
+  --glow-soft: rgb(246 161 58 / 0.35);
+  --gold: #b45309; /* readable amber for small accents on light */
+  --scrim: rgb(221 240 251 / 0.55);
+  color-scheme: light;
+}
+
+.dark {
+  /* Night: deep space + moonlight */
+  --fg: #eef2ff;
+  --fg-muted: #b3bddb;
+  --surface: rgb(12 16 38 / 0.58);
+  --surface-strong: rgb(16 21 48 / 0.82);
+  --line: rgb(201 216 255 / 0.14);
+  --primary: #c9d8ff;
+  --on-primary: #060814;
+  --link: #a9c1ff;
+  --glow: #c9d8ff; /* moonlight */
+  --glow-soft: rgb(201 216 255 / 0.28);
+  --gold: #f3d27a; /* star gold */
+  --scrim: rgb(6 8 20 / 0.5);
+  color-scheme: dark;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-fg: var(--fg);
+  --color-muted: var(--fg-muted);
+  --color-surface: var(--surface);
+  --color-surface-strong: var(--surface-strong);
+  --color-line: var(--line);
+  --color-primary: var(--primary);
+  --color-on-primary: var(--on-primary);
+  --color-link: var(--link);
+  --color-glow: var(--glow);
+  --color-glow-soft: var(--glow-soft);
+  --color-gold: var(--gold);
+
+  --font-sans:
+    "Segoe UI", "Satoshi", system-ui, -apple-system, "Helvetica Neue", Arial,
+    sans-serif;
+
+  /* Display size scales fluidly from phone to desktop. */
+  --text-display: clamp(3.25rem, 10vw, 8.5rem);
+  --text-display--line-height: 0.9;
+  --text-title: clamp(2.25rem, 5.5vw, 4.25rem);
+  --text-title--line-height: 1;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* ---------- Base ---------- */
+html {
+  background: #060814; /* behind the canvas, before it paints */
+  -webkit-text-size-adjust: 100%;
+}
+html:not(.dark) {
+  background: #9fd2f2;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  color: var(--fg);
+  font-family: var(--font-sans);
+  text-rendering: optimizeLegibility;
+}
+
+/* Sections stop below the sticky navbar when jumped to. */
+section[id] {
+  scroll-margin-top: 5.5rem;
+}
+
+::selection {
+  background: var(--glow);
+  color: #060814;
+}
+
+:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Glass surface: blur + translucent fill + hairline border. */
+.glass {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+}
+
+/*
+ * Short color cross-fade, only while the theme is switching (the class is
+ * added for ~700ms by ThemeProvider) so it costs nothing the rest of the time.
+ */
+html.theme-switching,
+html.theme-switching *,
+html.theme-switching *::before,
+html.theme-switching *::after {
+  transition:
+    color 0.6s ease,
+    background-color 0.6s ease,
+    border-color 0.6s ease,
+    fill 0.6s ease !important;
+}
+
+/* Theme switch as a circular reveal from the toggle (View Transitions API). */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-new(root) {
+  z-index: 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
