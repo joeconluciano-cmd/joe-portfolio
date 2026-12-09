@@ -236,9 +236,9 @@ export const contact = {
 /** Text for the chat assistant window (bottom-right bubble). */
 export const chat = {
   title: "Ask about Joe",
-  subtitle: "AI assistant, answers from this site",
+  subtitle: "AI assistant, answers from this site and Joe's IT guide",
   greeting:
-    "Hi! I can answer questions about Joe's work, skills and projects. Puwede ring mag-Tagalog. What would you like to know?",
-  suggestions: ["What does Joe do?", "Anong projects ang ginawa ni Joe?", "How can I contact Joe?"],
+    "Hi! I can answer questions about Joe's work, skills and projects, or help with a common IT problem using his IT Fix Guide. Puwede ring mag-Tagalog. What would you like to know?",
+  suggestions: ["What does Joe do?", "Offline ang printer ko, paano ayusin?", "How can I contact Joe?"],
   privacyNote: "Powered by Google Gemini. Please don't share personal information.",
 };

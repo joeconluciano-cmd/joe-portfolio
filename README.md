@@ -80,6 +80,12 @@ up to date automatically. It needs a free Gemini API key from
   folder containing `GEMINI_API_KEY=your-key`. It is git-ignored, never commit it.
 - Optional: set `GEMINI_MODEL` to force a specific model.
 
+It also helps with common IT problems: it reads the guide list from my
+[IT Fix Guide](https://it-fix-guide-v2.vercel.app) (`/guides.json`, cached for a
+day), gives the first steps and links the matching guide page, in English or
+Tagalog. If the guide site can't be reached, the chat still works without it.
+Set `GUIDES_URL` to use a different guide list.
+
 **Optional font:** download **Satoshi** for free from
 [fontshare.com](https://www.fontshare.com/fonts/satoshi), and copy
 `Satoshi-Variable.woff2` into `public/fonts/`. Without it the site uses
