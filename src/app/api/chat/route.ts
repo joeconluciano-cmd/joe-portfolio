@@ -6,6 +6,7 @@
  * the conversation and gets back the reply text.
  */
 import { systemPrompt } from "@/lib/chat-knowledge";
+import { loadGuides } from "@/lib/guides-feed";
 
 // ---- Limits that keep usage (and abuse) small ----
 const MAX_MESSAGE_CHARS = 500; // per visitor message
@@ -98,7 +99,7 @@ export async function POST(request: Request) {
   if (!messages) return reply({ error: "Invalid request." }, 400);
 
   const payload = {
-    systemInstruction: { parts: [{ text: systemPrompt() }] },
+    systemInstruction: { parts: [{ text: systemPrompt(await loadGuides()) }] },
     contents: messages.map((m) => ({
       role: m.role === "assistant" ? "model" : "user",
       parts: [{ text: m.text }],
