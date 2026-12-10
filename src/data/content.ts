@@ -130,7 +130,7 @@ export type Project = {
   live?: string;
   repo?: string;
   /** Which illustrated preview to show on the card. */
-  visual: "guide" | "framer" | "code" | "chatbot";
+  visual: "guide" | "helpdesk" | "framer" | "code" | "chatbot";
   status?: "live" | "soon";
   featured?: boolean;
   /** Spans the full row of the grid (featured projects are always wide). */
@@ -153,6 +153,20 @@ export const projects: Project[] = [
     visual: "guide",
     status: "live",
     featured: true,
+  },
+  {
+    title: "Ayos, IT helpdesk",
+    summary:
+      "A full-stack ticket tracker for an IT team, with logins, three roles and a live dashboard. Try it with the demo accounts on the login page.",
+    problem: "Support requests came in by chat and email, and nobody could see what was open, who had it, or how long it took.",
+    solution:
+      "Employees file tickets and follow replies. IT techs pick them up, set status and priority, and leave internal notes. Admins manage users. Every change is logged, and the dashboard charts tickets opened vs. resolved, workload and resolution time.",
+    tags: ["Next.js", "TypeScript", "PostgreSQL", "Prisma", "Recharts", "Auth & roles"],
+    live: "https://ayos-71h4.vercel.app",
+    repo: "https://github.com/joeconluciano-cmd/ayos",
+    visual: "helpdesk",
+    status: "live",
+    wide: true,
   },
   {
     title: "Portfolio v1",

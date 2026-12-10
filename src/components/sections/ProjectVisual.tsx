@@ -40,6 +40,52 @@ export function ProjectVisual({ kind }: { kind: Project["visual"] }) {
     );
   }
 
+  if (kind === "helpdesk") {
+    const kpis = [
+      { label: "Open", value: "14" },
+      { label: "Urgent", value: "3" },
+      { label: "Avg. fix", value: "6.2h" },
+    ];
+    // Opened (primary) vs resolved (gold) per day, as heights in %.
+    const days = [
+      [40, 30], [65, 50], [35, 45], [80, 60], [55, 70], [70, 55], [45, 60],
+    ];
+    const rows = [
+      { ref: "AY-1082", title: "Printer offline on 3F", status: "Open" },
+      { ref: "AY-1081", title: "VPN keeps disconnecting", status: "In progress" },
+      { ref: "AY-1079", title: "Reset Outlook password", status: "Resolved" },
+    ];
+    return (
+      <div className={`${frame} p-5`} aria-hidden="true">
+        <div className="grid grid-cols-3 gap-2">
+          {kpis.map((k) => (
+            <div key={k.label} className="rounded-xl border border-line bg-surface px-3 py-2">
+              <p className="text-[0.65rem] font-semibold uppercase tracking-wide text-muted">{k.label}</p>
+              <p className="text-lg font-bold">{k.value}</p>
+            </div>
+          ))}
+        </div>
+        <div className="mt-3 flex h-20 items-end gap-2 rounded-xl border border-line bg-surface px-3 pt-3 pb-2">
+          {days.map(([opened, resolved], i) => (
+            <div key={i} className="flex h-full flex-1 items-end justify-center gap-0.5">
+              <span className="w-1/3 rounded-t bg-primary" style={{ height: `${opened}%` }} />
+              <span className="w-1/3 rounded-t bg-[var(--gold)]" style={{ height: `${resolved}%` }} />
+            </div>
+          ))}
+        </div>
+        <ul className="mt-3 hidden space-y-1.5 sm:block">
+          {rows.map((r) => (
+            <li key={r.ref} className="flex items-center gap-3 rounded-xl border border-line bg-surface px-3 py-2 text-xs">
+              <span className="font-mono text-muted">{r.ref}</span>
+              <span className="flex-1 truncate font-semibold">{r.title}</span>
+              <span className="rounded-full bg-fg/[0.07] px-2 py-0.5 font-semibold">{r.status}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    );
+  }
+
   if (kind === "framer") {
     return (
       <div className={frame}>
